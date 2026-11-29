@@ -23,13 +23,36 @@ const PROJECTS = [
 
 /* ---------- Preloader + hero entrance ---------- */
 const split = $('#name');
-split.innerHTML = split.innerHTML.split(/(<br>)/).map(p => p === '<br>' ? p : [...p].map((c, i) => `<span class="ch" style="transition-delay:${i * 60}ms">${c}</span>`).join('')).join('');
-addEventListener('load', () => setTimeout(() => {
-  $('#preloader').classList.add('done');
-  document.body.classList.add('go');
-  typeLoop(); countUp();
-}, reduce ? 0 : 1100));
+if (split) {
+  split.innerHTML = split.innerHTML
+    .split(/(<br>)/)
+    .map(p =>
+      p === '<br>'
+        ? p
+        : [...p]
+            .map((c, i) => `<span class="ch" style="transition-delay:${i * 40}ms">${c}</span>`)
+            .join('')
+    )
+    .join('');
+}
 
+let preloaderDone = false;
+function finishPreloader() {
+  if (preloaderDone) return;
+  preloaderDone = true;
+
+  $('#preloader')?.classList.add('done');
+  document.body.classList.add('go');
+  if (typeof typeLoop === 'function') typeLoop();
+  if (typeof countUp === 'function') countUp();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(finishPreloader, typeof reduce !== 'undefined' && reduce ? 0 : 250);
+});
+
+// Safety backup: agar kuch bhi slow ho to 2.5s baad zaroor khul jaye
+setTimeout(finishPreloader, 2500);
 /* ---------- Typewriter ---------- */
 const ROLES = ['Full-Stack Software Engineer', 'React & Node.js Developer', 'MySQL Database Architect'];
 function typeLoop() {
