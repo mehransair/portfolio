@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehran Sahir — Full-Stack Software Engineer</title>
+<meta name="description" content="Portfolio of Mehran Sahir, full-stack engineer working with React, Node.js and MySQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="preloader"><span>MS</span></div>
+<div id="progress"></div>
+<div id="cursor"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="#home" class="logo" data-mag>MS.</a>
+  <nav>
+    <a href="#work">Work</a><a href="#stack">Stack</a><a href="#path">Path</a><a href="#contact">Contact</a>
+    <button id="theme" aria-label="Toggle dark mode" data-mag>◐</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero wrap">
+  <div class="hero-text">
+    <p class="status"><i></i> Open to full-stack roles</p>
+    <h1 id="name" aria-label="Mehran Sair">Mehran<br>Sair</h1>
+    <p class="role"><span id="type"></span><b class="caret"></b></p>
+    <p class="lead">I build database-driven web systems end to end: React interfaces, Node.js APIs and carefully normalized MySQL schemas.</p>
+    <div class="cta"><a class="btn primary" href="#work" data-mag>See my work</a><a class="btn" href="#contact" data-mag>Get in touch</a></div>
+  </div>
+  <aside class="card portrait tilt">
+    <div class="photo"><img src="./mehran sair 2.jpeg" alt="Portrait of Mehran Sahir" onerror="this.remove()"><span></span></div>
+    <div class="kpis">
+      <div><b data-count="4">0</b><small>full-stack systems</small></div>
+      <div><b>BSCS</b><small>computer science</small></div>
+      <div><b>React · Node · MySQL</b><small>daily stack</small></div>
+    </div>
+  </aside>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>React</span><span>Node.js</span><span>MySQL</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>SQL</span><span>REST APIs</span><span>React</span><span>Node.js</span><span>MySQL</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>SQL</span><span>REST APIs</span></div></div>
+
+<section id="work" class="wrap">
+  <h2 class="reveal">Selected work</h2>
+  <div class="filters reveal" role="tablist">
+    <button class="on" data-f="all" data-mag>All</button><button data-f="fullstack" data-mag>Full-Stack</button><button data-f="frontend" data-mag>Frontend</button><button data-f="backend" data-mag>Database &amp; Backend</button>
+  </div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="stack" class="wrap">
+  <h2 class="reveal">Engineering stack</h2>
+  <div class="matrix">
+    <div class="card reveal"><h3>Frontend</h3><p>HTML5, CSS3, JavaScript (ES6+), React</p></div>
+    <div class="card reveal"><h3>Backend &amp; APIs</h3><p>Node.js, Express, REST design, authentication, role-based access</p></div>
+    <div class="card reveal"><h3>Databases</h3><p>SQL, MySQL, normalization, joins, indexes, transactions</p></div>
+    <div class="card reveal"><h3>Core CS</h3><p>Data structures &amp; algorithms, DBMS, operating systems, software engineering</p></div>
+  </div>
+</section>
+
+<section id="path" class="wrap">
+  <h2 class="reveal">Path</h2>
+  <ol class="timeline">
+    <li class="reveal"><h3>BS Computer Science</h3><p>DSA, DBMS, operating systems and software engineering form the base of everything I ship.</p></li>
+    <li class="reveal"><h3>Full-stack systems</h3><p>Built four database-driven applications, from fleet operations to multi-user business workflows.</p></li>
+    <li class="reveal"><h3>Now</h3><p>Looking for a team where I can own features from schema to screen.</p></li>
+  </ol>
+</section>
+
+<section id="contact" class="wrap">
+  <h2 class="reveal">Let's build something</h2>
+  <div class="contact">
+    <form id="form" class="card reveal" novalidate>
+      <label class="f"><input name="name" placeholder=" " required><span>Your name</span><em></em></label>
+      <label class="f"><input name="email" type="email" placeholder=" " required><span>Email</span><em></em></label>
+      <label class="f"><textarea name="message" rows="4" placeholder=" " required minlength="10"></textarea><span>Message</span><em></em></label>
+      <button class="btn primary" data-mag>Send message</button>
+      <p id="note" role="status"></p>
+    </form>
+    <div class="side reveal">
+      <button class="btn" id="copy" data-mag>Copy email</button>
+      <a class="btn" href="cv/Mehran-Sahir-CV.pdf" download data-mag>Download CV</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">© <span id="yr"></span> Mehran Sahir</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button class="x" id="close" aria-label="Close">✕</button>
+    <div class="slider"><div id="slides"></div><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+    <h3 id="mt"></h3><p id="md"></p><ul id="mp" class="tags"></ul>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script src="/main.js"></script>
+</body>
+</html>
