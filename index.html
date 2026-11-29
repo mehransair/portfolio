@@ -101,5 +101,13 @@
 </div>
 <div id="toast" role="status"></div>
 <script src="/main.js"></script>
+  <script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    document.getElementById('preloader')?.classList.add('done');
+    document.body.classList.add('go');
+  }, 1000);
+});
+</script>
 </body>
 </html>
