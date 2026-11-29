@@ -104,3 +104,14 @@ footer{text-align:center;color:var(--mute);padding-block:40px!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:860px){.hero,.contact{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.matrix{grid-template-columns:1fr 1fr}.nav nav a{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.reveal{opacity:1;transform:none}#name .ch{opacity:1;transform:none}}
+
+/* Fix: Make portfolio sections visible */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
